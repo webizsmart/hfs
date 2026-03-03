@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="건강플러스 - 프리미엄 건강기능식품 전문 쇼핑몰. 비타민, 오메가-3, 프로바이오틱스 등 최고 품질의 제품을 만나보세요.">
+    <meta name="keywords" content="건강기능식품, 비타민, 미네랄, 프로바이오틱스, 건강 정보, 오메가3">
+    <meta property="og:title" content="건강플러스 | 프리미엄 건강기능식품">
+    <meta property="og:description" content="자연에서 온 건강, 과학이 만든 신뢰. 건강플러스와 함께 건강한 삶을 시작하세요.">
+    <meta property="og:type" content="website">
+    <title>건강플러스 | 프리미엄 건강기능식품</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- 커스텀 커서 -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-follower" id="cursorFollower"></div>
+
+    <!-- 로딩 스크린 -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-logo">
+            <span class="loading-icon"><i class="fas fa-leaf"></i></span>
+            <span class="loading-text">건강플러스</span>
+        </div>
+        <div class="loading-bar"><div class="loading-progress" id="loadingProgress"></div></div>
+    </div>
+
+    <!-- 스크롤 진행 표시 -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- 헤더 및 내비게이션 -->
+    <header id="header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html" id="logoLink">
+                    <span class="logo-icon"><i class="fas fa-leaf"></i></span>
+                    <span class="logo-text">건강<span class="logo-accent">플러스</span></span>
+                </a>
+            </div>
+            <nav id="mainNav">
+                <ul id="navList">
+                    <li><a href="index.html" class="nav-link active" id="nav-home">홈</a></li>
+                    <li><a href="products.html" class="nav-link" id="nav-products">제품</a></li>
+                    <li><a href="health-info.html" class="nav-link" id="nav-health">건강 정보</a></li>
+                    <li><a href="#reviews" class="nav-link" id="nav-reviews">고객 리뷰</a></li>
+                    <li><a href="#newsletter" class="nav-link" id="nav-newsletter">뉴스레터</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button class="icon-btn" id="searchBtn" aria-label="검색">
+                    <i class="fas fa-search"></i>
+                </button>
+                <button class="icon-btn cart-btn" id="cartBtn" aria-label="장바구니">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-badge">3</span>
+                </button>
+                <button class="mobile-menu-button" id="mobileMenuBtn" aria-label="메뉴">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 히어로 섹션 -->
+    <section class="hero" id="hero">
+        <div class="hero-particles" id="heroParticles"></div>
+        <div class="hero-slider" id="heroSlider">
+            <!-- 슬라이드 1 -->
+            <div class="hero-slide active" id="slide1">
+                <div class="hero-bg" style="background: linear-gradient(135deg, #0a1628 0%, #0d2818 40%, #071a12 100%);">
+                    <div class="hero-glow hero-glow-1"></div>
+                    <div class="hero-glow hero-glow-2"></div>
+                </div>
+                <div class="container hero-content">
+                    <div class="hero-text">
+                        <div class="hero-badge">
+                            <i class="fas fa-certificate"></i> 식품의약품안전처 인증
+                        </div>
+                        <h1 class="hero-title">
+                            <span class="line1">자연에서 온</span>
+                            <span class="line2 gradient-text">건강의 힘</span>
+                        </h1>
+                        <p class="hero-desc">최고 품질의 건강기능식품으로<br>당신의 몸과 마음을 채우세요</p>
+                        <div class="hero-cta">
+                            <a href="products.html" class="btn-primary" id="heroShopBtn">
+                                <span>지금 쇼핑하기</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                            <a href="#categories" class="btn-ghost" id="heroExploreBtn">
+                                <span>탐색하기</span>
+                            </a>
+                        </div>
+                        <div class="hero-stats">
+                            <div class="stat-item">
+                                <span class="stat-num" data-count="50000">0</span><span>+</span>
+                                <p>만족 고객</p>
+                            </div>
+                            <div class="stat-divider"></div>
+                            <div class="stat-item">
+                                <span class="stat-num" data-count="200">0</span><span>+</span>
+                                <p>프리미엄 제품</p>
+                            </div>
+                            <div class="stat-divider"></div>
+                            <div class="stat-item">
+                                <span class="stat-num" data-count="15">0</span><span>년</span>
+                                <p>전문 경험</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero-visual">
+                        <div class="hero-product-showcase">
+                            <div class="product-orbit">
+                                <div class="orbit-ring ring-1"></div>
+                                <div class="orbit-ring ring-2"></div>
+                                <div class="orbit-center">
+                                    <i class="fas fa-leaf"></i>
+                                </div>
+                                <div class="orbit-item item-1">
+                                    <i class="fas fa-capsules"></i>
+                                    <span>비타민</span>
+                                </div>
+                                <div class="orbit-item item-2">
+                                    <i class="fas fa-fish"></i>
+                                    <span>오메가-3</span>
+                                </div>
+                                <div class="orbit-item item-3">
+                                    <i class="fas fa-bacteria"></i>
+                                    <span>프로바이오틱스</span>
+                                </div>
+                                <div class="orbit-item item-4">
+                                    <i class="fas fa-gem"></i>
+                                    <span>미네랄</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- 슬라이드 2 -->
+            <div class="hero-slide" id="slide2">
+                <div class="hero-bg" style="background: linear-gradient(135deg, #0a1628 0%, #1a0d28 40%, #120720 100%);">
+                    <div class="hero-glow hero-glow-3"></div>
+                    <div class="hero-glow hero-glow-4"></div>
+                </div>
+                <div class="container hero-content">
+                    <div class="hero-text">
+                        <div class="hero-badge hero-badge-purple">
+                            <i class="fas fa-fire"></i> 한정 특가 20% 할인
+                        </div>
+                        <h1 class="hero-title">
+                            <span class="line1">과학이 만든</span>
+                            <span class="line2 gradient-text-purple">완벽한 영양</span>
+                        </h1>
+                        <p class="hero-desc">임상 연구로 검증된 성분만을<br>엄선하여 만든 프리미엄 라인</p>
+                        <div class="hero-cta">
+                            <a href="products.html" class="btn-primary btn-purple" id="heroShopBtn2">
+                                <span>할인 제품 보기</span>
+                                <i class="fas fa-tag"></i>
+                            </a>
+                            <a href="#newsletter" class="btn-ghost" id="heroNewsBtn">
+                                <span>뉴스레터 구독</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="hero-visual">
+                        <div class="promo-badge-showcase">
+                            <div class="promo-circle">
+                                <span class="promo-num">20</span>
+                                <span class="promo-pct">%</span>
+                                <span class="promo-off">SALE</span>
+                            </div>
+                            <div class="promo-tags">
+                                <div class="ptag"><i class="fas fa-check-circle"></i> GMP 인증 제조</div>
+                                <div class="ptag"><i class="fas fa-check-circle"></i> 무첨가 원료</div>
+                                <div class="ptag"><i class="fas fa-check-circle"></i> 3rd Party 검증</div>
+                                <div class="ptag"><i class="fas fa-check-circle"></i> 무료 배송</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- 슬라이더 컨트롤 -->
+        <div class="hero-controls">
+            <button class="hero-prev" id="heroPrev" aria-label="이전 슬라이드"><i class="fas fa-chevron-left"></i></button>
+            <div class="hero-dots" id="heroDots">
+                <button class="dot active" data-index="0" aria-label="슬라이드 1"></button>
+                <button class="dot" data-index="1" aria-label="슬라이드 2"></button>
+            </div>
+            <button class="hero-next" id="heroNext" aria-label="다음 슬라이드"><i class="fas fa-chevron-right"></i></button>
+        </div>
+        <!-- 스크롤 인디케이터 -->
+        <div class="scroll-indicator">
+            <span>스크롤</span>
+            <div class="scroll-line"><div class="scroll-dot"></div></div>
+        </div>
+    </section>
+
+    <!-- 신뢰 배지 바 -->
+    <div class="trust-bar">
+        <div class="container trust-bar-inner">
+            <div class="trust-item">
+                <i class="fas fa-shield-alt"></i>
+                <span>식약처 GMP 인증</span>
+            </div>
+            <div class="trust-divider"></div>
+            <div class="trust-item">
+                <i class="fas fa-truck"></i>
+                <span>3만원 이상 무료배송</span>
+            </div>
+            <div class="trust-divider"></div>
+            <div class="trust-item">
+                <i class="fas fa-undo"></i>
+                <span>30일 환불 보장</span>
+            </div>
+            <div class="trust-divider"></div>
+            <div class="trust-item">
+                <i class="fas fa-headset"></i>
+                <span>24/7 고객 지원</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 프로모션 배너 -->
+    <section class="promotion reveal-section">
+        <div class="container">
+            <div class="promo-banner" id="promoBanner">
+                <div class="promo-banner-content">
+                    <div class="promo-icon"><i class="fas fa-bolt"></i></div>
+                    <div class="promo-info">
+                        <h2>⚡ 이번 주 특별 프로모션</h2>
+                        <p>첫 구매 고객 한정 — 전 제품 <strong>20% 할인</strong> + 무료 샘플 증정!</p>
+                    </div>
+                    <div class="promo-timer" id="promoTimer">
+                        <div class="timer-block"><span id="timer-h">23</span><small>시간</small></div>
+                        <div class="timer-sep">:</div>
+                        <div class="timer-block"><span id="timer-m">59</span><small>분</small></div>
+                        <div class="timer-sep">:</div>
+                        <div class="timer-block"><span id="timer-s">59</span><small>초</small></div>
+                    </div>
+                    <a href="products.html" class="btn-promo" id="promoBtn">지금 구매하기</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 제품 카테고리 -->
+    <section class="categories reveal-section" id="categories">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">CATEGORIES</span>
+                <h2 class="section-title">제품 카테고리</h2>
+                <p class="section-desc">필요한 영양소를 찾아보세요</p>
+            </div>
+            <div class="category-grid">
+                <div class="category-card reveal-item" id="cat-vitamin">
+                    <div class="cat-icon-wrap" style="--cat-color: #4ade80;">
+                        <div class="cat-icon"><i class="fas fa-capsules"></i></div>
+                        <div class="cat-glow"></div>
+                    </div>
+                    <div class="cat-content">
+                        <h3>비타민</h3>
+                        <p>에너지와 면역력을 위한 필수 영양소. 비타민 A, B군, C, D, E를 한 번에.</p>
+                        <div class="cat-meta">
+                            <span class="cat-count">43개 제품</span>
+                            <a href="products.html#vitamins" class="cat-link" id="cat-link-vitamin">
+                                보기 <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="cat-bg-shape"></div>
+                </div>
+                <div class="category-card reveal-item" id="cat-mineral">
+                    <div class="cat-icon-wrap" style="--cat-color: #60a5fa;">
+                        <div class="cat-icon"><i class="fas fa-gem"></i></div>
+                        <div class="cat-glow"></div>
+                    </div>
+                    <div class="cat-content">
+                        <h3>미네랄</h3>
+                        <p>뼈 건강과 신체 균형을 지원. 칼슘, 마그네슘, 아연, 철분 등 미량원소 완비.</p>
+                        <div class="cat-meta">
+                            <span class="cat-count">31개 제품</span>
+                            <a href="products.html#minerals" class="cat-link" id="cat-link-mineral">
+                                보기 <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="cat-bg-shape"></div>
+                </div>
+                <div class="category-card reveal-item" id="cat-probiotics">
+                    <div class="cat-icon-wrap" style="--cat-color: #f472b6;">
+                        <div class="cat-icon"><i class="fas fa-bacteria"></i></div>
+                        <div class="cat-glow"></div>
+                    </div>
+                    <div class="cat-content">
+                        <h3>프로바이오틱스</h3>
+                        <p>장 건강과 소화 개선. 100억 CFU 이상의 유익균으로 장 마이크로바이옴을 최적화.</p>
+                        <div class="cat-meta">
+                            <span class="cat-count">28개 제품</span>
+                            <a href="products.html#probiotics" class="cat-link" id="cat-link-probiotics">
+                                보기 <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="cat-bg-shape"></div>
+                </div>
+                <div class="category-card reveal-item" id="cat-omega">
+                    <div class="cat-icon-wrap" style="--cat-color: #fb923c;">
+                        <div class="cat-icon"><i class="fas fa-fish"></i></div>
+                        <div class="cat-glow"></div>
+                    </div>
+                    <div class="cat-content">
+                        <h3>오메가-3</h3>
+                        <p>심혈관과 뇌 건강의 필수성분. 고농도 EPA/DHA로 뇌세포와 심장을 보호.</p>
+                        <div class="cat-meta">
+                            <span class="cat-count">19개 제품</span>
+                            <a href="products.html#omega3" class="cat-link" id="cat-link-omega">
+                                보기 <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="cat-bg-shape"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 베스트셀러 제품 -->
+    <section class="bestsellers reveal-section" id="bestsellers">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">BESTSELLERS</span>
+                <h2 class="section-title">베스트셀러</h2>
+                <p class="section-desc">가장 많은 사랑을 받은 제품들</p>
+            </div>
+            <div class="product-tabs">
+                <button class="ptab active" data-tab="all" id="tab-all">전체</button>
+                <button class="ptab" data-tab="vitamin" id="tab-vitamin">비타민</button>
+                <button class="ptab" data-tab="omega" id="tab-omega">오메가-3</button>
+                <button class="ptab" data-tab="probiotic" id="tab-probiotic">프로바이오틱스</button>
+            </div>
+            <div class="product-grid" id="productGrid">
+                <div class="product-card reveal-item" data-category="vitamin" id="prod-1">
+                    <div class="product-badge">BEST</div>
+                    <div class="product-img-wrap">
+                        <div class="product-img-placeholder" style="--p-color: #4ade80;">
+                            <i class="fas fa-sun"></i>
+                            <div class="p-glow"></div>
+                        </div>
+                        <div class="product-actions">
+                            <button class="p-action-btn" id="wish-1" aria-label="위시리스트"><i class="far fa-heart"></i></button>
+                            <button class="p-action-btn" id="quick-1" aria-label="빠른 보기"><i class="fas fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <p class="product-brand">건강플러스 프리미엄</p>
+                        <h3>비타민 D3 5000IU</h3>
+                        <div class="product-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                            <span class="rating-num">5.0</span>
+                            <span class="review-count">(1,240)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="price-original">₩35,000</span>
+                            <span class="price-sale">₩25,000</span>
+                            <span class="discount-badge">-28%</span>
+                        </div>
+                        <button class="btn-add-cart" id="addcart-1">
+                            <i class="fas fa-shopping-bag"></i> 장바구니 담기
+                        </button>
+                    </div>
+                </div>
+                <div class="product-card reveal-item" data-category="omega" id="prod-2">
+                    <div class="product-badge product-badge-new">NEW</div>
+                    <div class="product-img-wrap">
+                        <div class="product-img-placeholder" style="--p-color: #60a5fa;">
+                            <i class="fas fa-fish"></i>
+                            <div class="p-glow"></div>
+                        </div>
+                        <div class="product-actions">
+                            <button class="p-action-btn" id="wish-2" aria-label="위시리스트"><i class="far fa-heart"></i></button>
+                            <button class="p-action-btn" id="quick-2" aria-label="빠른 보기"><i class="fas fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <p class="product-brand">건강플러스 프리미엄</p>
+                        <h3>트리플 오메가-3</h3>
+                        <div class="product-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span class="rating-num">4.8</span>
+                            <span class="review-count">(892)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="price-sale">₩30,000</span>
+                        </div>
+                        <button class="btn-add-cart" id="addcart-2">
+                            <i class="fas fa-shopping-bag"></i> 장바구니 담기
+                        </button>
+                    </div>
+                </div>
+                <div class="product-card reveal-item" data-category="probiotic" id="prod-3">
+                    <div class="product-img-wrap">
+                        <div class="product-img-placeholder" style="--p-color: #f472b6;">
+                            <i class="fas fa-bacteria"></i>
+                            <div class="p-glow"></div>
+                        </div>
+                        <div class="product-actions">
+                            <button class="p-action-btn" id="wish-3" aria-label="위시리스트"><i class="far fa-heart"></i></button>
+                            <button class="p-action-btn" id="quick-3" aria-label="빠른 보기"><i class="fas fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <p class="product-brand">건강플러스 어드밴스드</p>
+                        <h3>프로바이오틱스 100억</h3>
+                        <div class="product-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                            <span class="rating-num">4.9</span>
+                            <span class="review-count">(2,103)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="price-original">₩45,000</span>
+                            <span class="price-sale">₩35,000</span>
+                            <span class="discount-badge">-22%</span>
+                        </div>
+                        <button class="btn-add-cart" id="addcart-3">
+                            <i class="fas fa-shopping-bag"></i> 장바구니 담기
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="view-all-wrap">
+                <a href="products.html" class="btn-view-all" id="viewAllBtn">
+                    전체 제품 보기 <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 건강 정보 섹션 -->
+    <section class="health-info reveal-section" id="healthInfo">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">HEALTH TIPS</span>
+                <h2 class="section-title">건강 정보</h2>
+                <p class="section-desc">전문가가 알려주는 건강 이야기</p>
+            </div>
+            <div class="info-grid">
+                <div class="info-card info-card-featured reveal-item" id="info-1">
+                    <div class="info-img-placeholder info-img-green">
+                        <i class="fas fa-sun"></i>
+                        <div class="info-overlay">
+                            <span class="info-category">비타민</span>
+                        </div>
+                    </div>
+                    <div class="info-content">
+                        <div class="info-meta">
+                            <span><i class="fas fa-clock"></i> 5분 읽기</span>
+                            <span><i class="fas fa-eye"></i> 12,304 조회</span>
+                        </div>
+                        <h3>비타민 D 결핍, 이렇게 예방하세요</h3>
+                        <p>현대인의 70% 이상이 비타민 D 부족 상태입니다. 올바른 보충 방법과 적정 용량을 알아봅니다.</p>
+                        <a href="health-info.html#article1" class="info-link" id="info-link-1">
+                            자세히 보기 <i class="fas fa-long-arrow-alt-right"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="info-card reveal-item" id="info-2">
+                    <div class="info-img-placeholder info-img-blue">
+                        <i class="fas fa-heart"></i>
+                        <div class="info-overlay">
+                            <span class="info-category">오메가-3</span>
+                        </div>
+                    </div>
+                    <div class="info-content">
+                        <div class="info-meta">
+                            <span><i class="fas fa-clock"></i> 3분 읽기</span>
+                        </div>
+                        <h3>장 건강, 공복의 황금 시간</h3>
+                        <p>프로바이오틱스를 언제 먹어야 가장 효과적인지 알아봅니다.</p>
+                        <a href="health-info.html#article2" class="info-link" id="info-link-2">
+                            자세히 보기 <i class="fas fa-long-arrow-alt-right"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="info-card reveal-item" id="info-3">
+                    <div class="info-img-placeholder info-img-purple">
+                        <i class="fas fa-brain"></i>
+                        <div class="info-overlay">
+                            <span class="info-category">오메가-3</span>
+                        </div>
+                    </div>
+                    <div class="info-content">
+                        <div class="info-meta">
+                            <span><i class="fas fa-clock"></i> 4분 읽기</span>
+                        </div>
+                        <h3>오메가-3가 뇌에 미치는 놀라운 효과</h3>
+                        <p>DHA와 EPA가 뇌 기능과 기억력 향상에 기여하는 과학적 근거를 살펴봅니다.</p>
+                        <a href="health-info.html#article3" class="info-link" id="info-link-3">
+                            자세히 보기 <i class="fas fa-long-arrow-alt-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 왜 건강플러스인가 섹션 -->
+    <section class="why-us reveal-section" id="whyUs">
+        <div class="container">
+            <div class="section-header section-header-light">
+                <span class="section-tag">WHY US</span>
+                <h2 class="section-title">건강플러스를 선택하는 이유</h2>
+            </div>
+            <div class="why-grid">
+                <div class="why-card reveal-item" id="why-1">
+                    <div class="why-icon"><i class="fas fa-flask"></i></div>
+                    <h3>과학적 근거</h3>
+                    <p>모든 제품은 임상 연구를 바탕으로 개발되며 대학 연구소와의 협력으로 효능이 검증됩니다.</p>
+                </div>
+                <div class="why-card reveal-item" id="why-2">
+                    <div class="why-icon"><i class="fas fa-medal"></i></div>
+                    <h3>GMP 인증 공장</h3>
+                    <p>식품의약품안전처가 인증한 GMP 공장에서만 생산. 안전과 품질을 최우선으로 합니다.</p>
+                </div>
+                <div class="why-card reveal-item" id="why-3">
+                    <div class="why-icon"><i class="fas fa-leaf"></i></div>
+                    <h3>천연 원료</h3>
+                    <p>합성 첨가물 없이 자연 유래 원료만을 사용. 불필요한 성분은 철저히 배제합니다.</p>
+                </div>
+                <div class="why-card reveal-item" id="why-4">
+                    <div class="why-icon"><i class="fas fa-user-md"></i></div>
+                    <h3>전문가 상담</h3>
+                    <p>영양 전문의와 약사가 상주하여 개인 맞춤형 영양 플랜을 제공해드립니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 고객 리뷰 -->
+    <section id="reviews" class="reviews reveal-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">TESTIMONIALS</span>
+                <h2 class="section-title">고객 리뷰</h2>
+                <p class="section-desc">실제 고객의 생생한 후기</p>
+            </div>
+            <div class="review-slider" id="reviewSlider">
+                <div class="review-track" id="reviewTrack">
+                    <div class="review-card" id="review-1">
+                        <div class="review-header">
+                            <div class="reviewer-avatar" style="background: linear-gradient(135deg, #4ade80, #22c55e);">
+                                <span>김</span>
+                            </div>
+                            <div class="reviewer-info">
+                                <h4>김○○님</h4>
+                                <p>서울, 직장인 38세</p>
+                            </div>
+                            <div class="review-rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <div class="review-quote"><i class="fas fa-quote-left"></i></div>
+                        <p class="review-text">비타민 D3 복용 후 2주 만에 확연히 피로감이 줄었어요. 전에는 오후만 되면 졸렸는데 지금은 하루 종일 활력이 넘칩니다!</p>
+                        <div class="review-product">
+                            <i class="fas fa-box"></i> 비타민 D3 5000IU 구매 인증
+                        </div>
+                    </div>
+                    <div class="review-card" id="review-2">
+                        <div class="review-header">
+                            <div class="reviewer-avatar" style="background: linear-gradient(135deg, #60a5fa, #3b82f6);">
+                                <span>이</span>
+                            </div>
+                            <div class="reviewer-info">
+                                <h4>이○○님</h4>
+                                <p>부산, 주부 45세</p>
+                            </div>
+                            <div class="review-rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                        <div class="review-quote"><i class="fas fa-quote-left"></i></div>
+                        <p class="review-text">오메가-3 꾸준히 먹었더니 혈압 수치가 이제 정상 범위에 들어왔어요. 주치의도 놀라더라고요. 남편이랑 같이 주문합니다!</p>
+                        <div class="review-product">
+                            <i class="fas fa-box"></i> 트리플 오메가-3 구매 인증
+                        </div>
+                    </div>
+                    <div class="review-card" id="review-3">
+                        <div class="review-header">
+                            <div class="reviewer-avatar" style="background: linear-gradient(135deg, #f472b6, #ec4899);">
+                                <span>박</span>
+                            </div>
+                            <div class="reviewer-info">
+                                <h4>박○○님</h4>
+                                <p>대전, 대학원생 27세</p>
+                            </div>
+                            <div class="review-rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <div class="review-quote"><i class="fas fa-quote-left"></i></div>
+                        <p class="review-text">장이 예민한 편인데 프로바이오틱스 복용 후 소화 문제가 많이 개선됐어요. 포장도 고급스럽고 배송도 빠르게 왔습니다!</p>
+                        <div class="review-product">
+                            <i class="fas fa-box"></i> 프로바이오틱스 100억 구매 인증
+                        </div>
+                    </div>
+                    <div class="review-card" id="review-4">
+                        <div class="review-header">
+                            <div class="reviewer-avatar" style="background: linear-gradient(135deg, #fb923c, #f97316);">
+                                <span>정</span>
+                            </div>
+                            <div class="reviewer-info">
+                                <h4>정○○님</h4>
+                                <p>인천, 운동선수 31세</p>
+                            </div>
+                            <div class="review-rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <div class="review-quote"><i class="fas fa-quote-left"></i></div>
+                        <p class="review-text">운동 후 회복이 눈에 띄게 빨라졌어요. 마그네슘과 아연 콤보 제품 덕분에 근육 피로도 덜하고 수면도 훨씬 좋아졌습니다.</p>
+                        <div class="review-product">
+                            <i class="fas fa-box"></i> 마그네슘+아연 복합 구매 인증
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="review-controls">
+                <button class="review-prev" id="reviewPrev" aria-label="이전 리뷰"><i class="fas fa-chevron-left"></i></button>
+                <div class="review-dots" id="reviewDots">
+                    <button class="rdot active" data-index="0"></button>
+                    <button class="rdot" data-index="1"></button>
+                    <button class="rdot" data-index="2"></button>
+                    <button class="rdot" data-index="3"></button>
+                </div>
+                <button class="review-next" id="reviewNext" aria-label="다음 리뷰"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 뉴스레터 가입 -->
+    <section id="newsletter" class="newsletter reveal-section">
+        <div class="container">
+            <div class="newsletter-inner">
+                <div class="newsletter-deco">
+                    <div class="nl-circle nl-c1"></div>
+                    <div class="nl-circle nl-c2"></div>
+                    <div class="nl-circle nl-c3"></div>
+                </div>
+                <div class="newsletter-content">
+                    <div class="nl-icon"><i class="fas fa-envelope-open-text"></i></div>
+                    <h2>건강 정보 뉴스레터 구독</h2>
+                    <p>매주 전문가가 선별한 건강 정보와 <strong>독점 할인 혜택</strong>을 이메일로 받아보세요</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <div class="nl-input-wrap">
+                            <i class="fas fa-envelope nl-input-icon"></i>
+                            <input type="email" id="newsletterEmail" placeholder="이메일 주소를 입력하세요" required aria-label="이메일">
+                            <button type="submit" class="btn-nl-submit" id="nlSubmitBtn">
+                                <span>구독하기</span>
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                        <p class="nl-privacy">스팸 없음. 언제든지 구독 취소 가능. 개인정보 보호에 동의합니다.</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer id="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <span class="logo-icon"><i class="fas fa-leaf"></i></span>
+                        <span class="footer-logo-text">건강<span>플러스</span></span>
+                    </div>
+                    <p class="footer-tagline">자연에서 온 건강, 과학이 만든 신뢰</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-btn" id="social-fb" aria-label="페이스북"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-btn" id="social-ig" aria-label="인스타그램"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-btn" id="social-yt" aria-label="유튜브"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-btn" id="social-kakao" aria-label="카카오톡"><i class="fas fa-comment"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-col">
+                        <h3>탐색</h3>
+                        <ul>
+                            <li><a href="index.html" id="footer-home">홈</a></li>
+                            <li><a href="products.html" id="footer-products">제품</a></li>
+                            <li><a href="health-info.html" id="footer-health">건강 정보</a></li>
+                            <li><a href="#reviews" id="footer-reviews">고객 리뷰</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h3>고객 지원</h3>
+                        <ul>
+                            <li><a href="#contact" id="footer-contact">문의하기</a></li>
+                            <li><a href="#faq" id="footer-faq">FAQ</a></li>
+                            <li><a href="#" id="footer-delivery">배송 안내</a></li>
+                            <li><a href="#" id="footer-return">반품/교환</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h3>법적 고지</h3>
+                        <ul>
+                            <li><a href="#" id="footer-privacy">개인정보처리방침</a></li>
+                            <li><a href="#" id="footer-terms">이용약관</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h3>연락처</h3>
+                        <ul class="footer-contact-info">
+                            <li><i class="fas fa-phone"></i> 1588-0000</li>
+                            <li><i class="fas fa-envelope"></i> help@healthplus.kr</li>
+                            <li><i class="fas fa-clock"></i> 평일 09:00 – 18:00</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 건강플러스. 모든 권리 보유. | 사업자등록번호 123-45-67890</p>
+                <p class="footer-disclaimer">본 제품은 질병의 예방 및 치료를 위한 의약품이 아닙니다.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 상단으로 스크롤 버튼 -->
+    <button class="back-to-top" id="backToTop" aria-label="상단으로">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- 토스트 알림 -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle toast-icon"></i>
+        <span class="toast-msg" id="toastMsg"></span>
+    </div>
+
+    <script src="js/scripts.js"></script>
+</body>
+</html>
